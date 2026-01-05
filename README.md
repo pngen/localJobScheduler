@@ -10,22 +10,22 @@ LocalJobScheduler is a production-grade job scheduler that runs entirely on a si
 
 <pre>
 ┌─────────────────┐    ┌──────────────────┐    ┌────────────────────┐
-│   CLI Interface │───▶│  Scheduler Core  │───▶│   Job Execution    │
-└─────────────────┘    │                  │    │   (Subprocesses)   │
-                       │                  │    └────────────────────┘
-                       │                  │           ▲
-                       │                  │           │
-                       │                  │    ┌────────────────────┐
-                       │                  │    │  Resource Manager  │
-                       │                  │    └────────────────────┘
-                       │                  │           ▲
-                       │                  │           │
-                       │                  │    ┌────────────────────┐
-                       │                  │    │   State Manager    │
-                       │                  │    └────────────────────┘
-                       │                  │           ▲
-                       │                  │           │
-                       └──────────────────┘    ┌────────────────────┐
+│  CLI Interface  │───▶│  Scheduler Core  │───▶│   Job Execution    │
+└─────────────────┘    └──────────────────┘    │   (Subprocesses)   │
+                                               └────────────────────┘
+                                                         ▲
+                                                         │
+                                               ┌────────────────────┐
+                                               │  Resource Manager  │
+                                               └────────────────────┘
+                                                         ▲
+                                                         │
+                                               ┌────────────────────┐
+                                               │   State Manager    │
+                                               └────────────────────┘
+                                                         ▲
+                                                         │
+                                               ┌────────────────────┐
                                                │  Persistent Store  │
                                                │ (Local Disk Files) │
                                                └────────────────────┘
